@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Test - Direct Access</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-container { 
+            width: 300px; 
+            height: 200px; 
+            border: 2px solid red; 
+            margin: 20px; 
+            display: inline-block;
+            vertical-align: top;
+        }
+        .test-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        h1 { color: #333; }
+        .status { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Direct Image Test - No Cache</h1>
+    <p class="status">If you can see these images, the server is working correctly!</p>
+    
+    <div class="test-container">
+        <h3>Ring Image</h3>
+        <img src="http://localhost:3000/images/placeholders/ring.svg" alt="Ring" class="test-img" />
+    </div>
+    
+    <div class="test-container">
+        <h3>Scarf Image</h3>
+        <img src="http://localhost:3000/images/placeholders/scarf.svg" alt="Scarf" class="test-img" />
+    </div>
+    
+    <div class="test-container">
+        <h3>Anklet Image</h3>
+        <img src="http://localhost:3000/images/placeholders/anklet.svg" alt="Anklet" class="test-img" />
+    </div>
+    
+    <div class="test-container">
+        <h3>Jewelry Image</h3>
+        <img src="http://localhost:3000/images/placeholders/jewelry.svg" alt="Jewelry" class="test-img" />
+    </div>
+    
+    <div class="test-container">
+        <h3>Weaving Image</h3>
+        <img src="http://localhost:3000/images/placeholders/weaving.svg" alt="Weaving" class="test-img" />
+    </div>
+    
+    <div class="test-container">
+        <h3>API Test - Ring</h3>
+        <div id="api-test-ring">Loading...</div>
+    </div>
+    
+    <script>
+        // Test the API directly
+        fetch('http://localhost:3000/api/ai/image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ category: 'ring' })
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log('API Response:', data);
+            if (data.url) {
+                const img = document.createElement('img');
+                img.src = data.url;
+                img.alt = 'API Ring Image';
+                img.className = 'test-img';
+                document.getElementById('api-test-ring').innerHTML = '';
+                document.getElementById('api-test-ring').appendChild(img);
+            }
+        })
+        .catch(err => {
+            console.error('API Error:', err);
+            document.getElementById('api-test-ring').innerHTML = 'API Error: ' + err.message;
+        });
+    </script>
+</body>
+</html>
+
+
